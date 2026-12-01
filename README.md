@@ -114,14 +114,14 @@ Log returns don't aggregate across assets, so they are not used here.
 ## Formulas
 
 | Metric               | Definition                                       |
-| -------------------- | ------------------------------------------------ | --------------------- |
+| -------------------- | ------------------------------------------------ |
 | CAGR                 | `(∏(1 + r_t))^(252 / N) − 1`                     |
 | Volatility           | `std(r) × √252`                                  |
 | Sharpe               | `mean(r − r_f) / std(r − r_f) × √252`            |
 | Sortino              | `mean(r − r_f) / √mean(min(r − r_f, 0)²) × √252` |
 | Max drawdown         | `min_t (W_t / max_{s≤t} W_s − 1)`                |
 | Historical VaR (95%) | `−quantile(r, 5%)`                               |
-| CVaR (95%)           | `−mean(r                                         | r ≤ quantile(r, 5%))` |
+| CVaR (95%)           | `−mean(r given r ≤ quantile(r, 5%))`             |
 | Beta                 | `cov(r − r_f, m − r_f) / var(m − r_f)`           |
 
 ## Project layout
